@@ -1,0 +1,42 @@
+/* The main SVG container */
+.ham {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 400ms;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  width: 50px; /* Adjusted size to fit our header */
+  height: 50px;
+}
+
+/* When the 'active' class is added, the SVG rotates */
+.hamRotate.active {
+  transform: rotate(45deg);
+}
+
+/* General styles for the lines */
+.line {
+  fill: none;
+  transition: stroke-dasharray 400ms, stroke-dashoffset 400ms;
+  stroke: #ffffff; /* Changed color to white to match our header */
+  stroke-width: 5.5;
+  stroke-linecap: round;
+}
+
+/* Specific animation properties for the top and bottom lines */
+.ham1 .top {
+  stroke-dasharray: 40 139;
+}
+.ham1 .bottom {
+  stroke-dasharray: 40 180;
+}
+
+/* When 'active', the lines animate to form an 'X' */
+.ham1.active .top {
+  stroke-dashoffset: -98px;
+}
+.ham1.active .bottom {
+  stroke-dashoffset: -138px;
+}
